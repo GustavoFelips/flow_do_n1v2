@@ -1,0 +1,28 @@
+-- Quantidade de linhas de uma tabela 
+SELECT owner, table_name, num_rows
+FROM dba_tables
+WHERE table_name = 'ZCR010';
+
+--Descobrir a tabela a partir de uma coluna 
+SELECT owner, table_name, column_name
+FROM all_tab_columns
+WHERE column_name = UPPER('C5_CONDPAG');
+
+-- Tamanho de uma tabela 
+SELECT
+    owner,
+    table_name,
+    num_rows        AS linhas_estimadas,
+    blocks * 8192   AS tamanho_bytes, -- considerando 8KB por bloco
+    ROUND((blocks * 8192) / 1024 / 1024, 2) AS tamanho_mb
+FROM dba_tables
+WHERE table_name = 'SBV_OPE_HORAS9_FINAL'
+AND owner = 'GATEC_MEC';
+
+
+SELECT 
+    owner, segment_name, bytes/1024/1024
+FROM 
+    dba_segments
+WHERE 
+    segment_name='SBV_OPE_HORAS9_FINAL'; --Nome da tabela 

@@ -1,0 +1,5 @@
+
+--Verificar a última vez que as estatísticas da tabela foram atualizadas 
+SELECT table_name, last_analyzed
+FROM dba_tab_statistics
+WHERE table_name = 'SE4010';
